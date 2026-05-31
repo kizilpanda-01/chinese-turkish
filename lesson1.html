@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ders 1: Çince Tonlar - Çince Öğren</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+        }
+        h1 {
+            color: #d32f2f;
+        }
+        .audio-card {
+            background-color: #f5f5f5;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .chinese-word {
+            font-size: 48px;
+            font-weight: bold;
+            color: #1976d2;
+        }
+        .pinyin {
+            font-size: 24px;
+            color: #666;
+            margin: 10px 0;
+        }
+        .turkish {
+            font-size: 20px;
+            color: #d32f2f;
+        }
+        audio {
+            width: 100%;
+            margin-top: 15px;
+        }
+        .nav-buttons {
+            margin-top: 30px;
+            display: flex;
+            justify-content: space-between;
+        }
+        button {
+            background-color: #4caf50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .quiz {
+            background-color: #fff3e0;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+        .quiz-question {
+            font-size: 18px;
+            margin: 15px 0;
+        }
+        .quiz-option {
+            display: block;
+            margin: 10px 0;
+            padding: 10px;
+            background-color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .quiz-option:hover {
+            background-color: #e0e0e0;
+        }
+        .correct {
+            background-color: #c8e6c9;
+        }
+        .wrong {
+            background-color: #ffcdd2;
+        }
+        .result {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        /* Mobile friendly */
+@media (max-width: 600px) {
+    .container {
+        padding: 15px;
+    }
+    .chinese-word {
+        font-size: 36px;
+    }
+    .pinyin {
+        font-size: 18px;
+    }
+    button {
+        width: 100%;
+        margin: 5px 0;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎵 Ders 1: Çince Tonlar (Türkçe Benzetmelerle)</h1>
+        
+        <p>Çince'de her hece bir tonla söylenir. Ton değişince anlam değişir! Ama Türkçe'deki vurguları hatırlayarak öğrenebilirsiniz.</p>
+
+        <!-- 1. Ton -->
+        <div class="audio-card">
+            <div class="chinese-word">妈</div>
+            <div class="pinyin">mā</div>
+            <div class="turkish">Anne</div>
+            <p><strong>Nasıl söylenir:</strong> Düz, uzun bir ses. Türkçe'de "Aa" dediğiniz gibi.</p>
+            <audio controls>
+                <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3" type="audio/mpeg">
+                Your browser does not support audio.
+            </audio>
+            <p><em>⚠️ Geçici ses: Gerçek Çince telaffuz için aşağıdaki butona tıklayın.</em></p>
+            <audio controls>
+    <source src="audio/na1.mp3" type="audio/mpeg">
+    Your browser does not support audio.
+</audio>
+        </div>
+
+        <!-- Mini Quiz -->
+        <div class="quiz">
+            <h3>📝 Hızlı Test</h3>
+            <div id="quiz-container">
+                <div class="quiz-question">
+                    <strong>Soru 1:</strong> "Anne" anlamına gelen "mā" hangi tondur?
+                </div>
+                <div class="quiz-option" onclick="checkAnswer(this, '1. ton')">
+                    1. ton (düz)
+                </div>
+                <div class="quiz-option" onclick="checkAnswer(this, '2. ton')">
+                    2. ton (yükselen)
+                </div>
+                <div class="quiz-option" onclick="checkAnswer(this, '3. ton')">
+                    3. ton (düşüp yükselen)
+                </div>
+                <div class="quiz-option" onclick="checkAnswer(this, '4. ton')">
+                    4. ton (düşen)
+                </div>
+            </div>
+            <div id="quiz-result" class="result"></div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-buttons">
+            <button onclick="location.href='index.html'">🏠 Ana Sayfa</button>
+            <button onclick="alert('Sonraki ders: Pinyin vs Türkçe Harfler (Yakında!)')">➡️ Sonraki Ders</button>
+        </div>
+    </div>
+
+    <script>
+        function checkAnswer(element, selected) {
+            const correct = "1. ton";
+            const resultDiv = document.getElementById('quiz-result');
+            
+            if (selected === correct) {
+                resultDiv.innerHTML = "✅ Doğru! Çok iyi! 🎉";
+                resultDiv.style.color = "green";
+                element.classList.add('correct');
+            } else {
+                resultDiv.innerHTML = "❌ Yanlış. Doğru cevap: 1. ton (düz). Tekrar dene!";
+                resultDiv.style.color = "red";
+                element.classList.add('wrong');
+            }
+            
+            // Disable all options after answer
+            let options = document.querySelectorAll('.quiz-option');
+            options.forEach(opt => {
+                opt.style.pointerEvents = "none";
+            });
+        }
+    </script>
+</body>
+</html>
